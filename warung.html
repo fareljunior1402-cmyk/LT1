@@ -10,6 +10,8 @@
     .menu { display: flex; justify-content: space-between; align-items: center; background: white; padding: 12px; border-radius: 10px; margin-bottom: 10px; }
     input { width: 60px; padding: 6px; }
     button { width: 100%; padding: 14px; background: #16a34a; color: white; border: 0; border-radius: 10px; font-size: 16px; }
+    #bayar { display: none; text-align: center; }
+    #bayar img { width: 100%; max-width: 320px; }
   </style>
 </head>
 <body>
@@ -22,6 +24,13 @@
 
   <h2 id="total">Total: Rp0</h2>
   <button onclick="pesan()">Pesan lewat WhatsApp</button>
+
+  <div id="bayar">
+    <h2>Scan untuk bayar</h2>
+    <h1 id="jumlah"></h1>
+    <img src="qr.jpeg" alt="QRIS Rumah Makan Sitorus">
+    <p>Cek nama penerima <b>SITORUS YAHH</b>, masukkan nominal sesuai total, lalu kirim bukti bayar di WhatsApp.</p>
+  </div>
 
   <script>
     const nomor = "6285933459482";
@@ -36,14 +45,17 @@
           daftar += "- " + i.dataset.nama + " x" + jumlah + "\n";
         }
       });
-      document.getElementById("total").textContent = "Total: Rp" + total.toLocaleString("id-ID");
-      return { total, daftar };
+      const rupiah = "Rp" + total.toLocaleString("id-ID");
+      document.getElementById("total").textContent = "Total: " + rupiah;
+      document.getElementById("jumlah").textContent = rupiah;
+      return { total, daftar, rupiah };
     }
 
     function pesan() {
-      const { total, daftar } = hitung();
+      const { total, daftar, rupiah } = hitung();
       if (total === 0) return alert("Pilih menu dulu ya");
-      const teks = "Halo Rumah Makan Sitorus, saya mau pesan:\n" + daftar + "Total: Rp" + total.toLocaleString("id-ID");
+      document.getElementById("bayar").style.display = "block";
+      const teks = "Halo Rumah Makan Sitorus, saya mau pesan:\n" + daftar + "Total: " + rupiah;
       window.open("https://wa.me/" + nomor + "?text=" + encodeURIComponent(teks));
     }
 
