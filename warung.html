@@ -8,7 +8,7 @@
     body { font-family: Arial, sans-serif; background: #fff7ed; color: #431407; max-width: 500px; margin: auto; padding: 20px; }
     h1 { color: #c2410c; }
     .menu { display: flex; justify-content: space-between; align-items: center; background: white; padding: 12px; border-radius: 10px; margin-bottom: 10px; }
-    input { width: 60px; padding: 6px; }
+    input { width: 60px; padding: 6px; font-size: 16px; }
     button { width: 100%; padding: 14px; background: #16a34a; color: white; border: 0; border-radius: 10px; font-size: 16px; }
     #bayar { display: none; text-align: center; }
     #bayar img { width: 100%; max-width: 320px; }
@@ -18,9 +18,9 @@
   <h1>Rumah Makan Sitorus 🍛</h1>
   <p>Buka setiap hari, 09.00 - 21.00</p>
 
-  <div class="menu">Nasi Goreng - Rp15.000 <input type="number" min="0" value="0" data-nama="Nasi Goreng" data-harga="15000"></div>
-  <div class="menu">Ayam Geprek - Rp18.000 <input type="number" min="0" value="0" data-nama="Ayam Geprek" data-harga="18000"></div>
-  <div class="menu">Es Teh - Rp5.000 <input type="number" min="0" value="0" data-nama="Es Teh" data-harga="5000"></div>
+  <div class="menu">Nasi Goreng - Rp15.000 <input type="number" min="0" max="20" value="0" data-nama="Nasi Goreng" data-harga="15000"></div>
+  <div class="menu">Ayam Geprek - Rp18.000 <input type="number" min="0" max="20" value="0" data-nama="Ayam Geprek" data-harga="18000"></div>
+  <div class="menu">Es Teh - Rp5.000 <input type="number" min="0" max="20" value="0" data-nama="Es Teh" data-harga="5000"></div>
 
   <h2 id="total">Total: Rp0</h2>
   <button onclick="pesan()">Pesan lewat WhatsApp</button>
@@ -28,7 +28,7 @@
   <div id="bayar">
     <h2>Scan untuk bayar</h2>
     <h1 id="jumlah"></h1>
-   <img src="WhatsApp%20Image%202026-12-27%20at%2022.43.42.jpeg" alt="QRIS Rumah Makan Sitorus">
+    <img src="WhatsApp%20Image%202026-12-27%20at%2022.43.42.jpeg" alt="QRIS Rumah Makan Sitorus">
     <p>Cek nama penerima <b>SITORUS YAHH</b>, masukkan nominal sesuai total, lalu kirim bukti bayar di WhatsApp.</p>
   </div>
 
@@ -39,7 +39,8 @@
     function hitung() {
       let total = 0, daftar = "";
       input.forEach(i => {
-        const jumlah = Number(i.value);
+        const jumlah = Math.min(20, Math.max(0, Math.floor(Number(i.value))));
+        if (i.value !== "") i.value = jumlah;
         if (jumlah > 0) {
           total += jumlah * Number(i.dataset.harga);
           daftar += "- " + i.dataset.nama + " x" + jumlah + "\n";
