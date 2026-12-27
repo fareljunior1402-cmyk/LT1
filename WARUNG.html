@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rumah Makan Sitorus</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #fff7ed; color: #431407; max-width: 500px; margin: auto; padding: 20px; }
+    h1 { color: #c2410c; }
+    .menu { display: flex; justify-content: space-between; align-items: center; background: white; padding: 12px; border-radius: 10px; margin-bottom: 10px; }
+    input { width: 60px; padding: 6px; }
+    button { width: 100%; padding: 14px; background: #16a34a; color: white; border: 0; border-radius: 10px; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <h1>Rumah Makan Sitorus 🍛</h1>
+  <p>Buka setiap hari, 09.00 - 21.00</p>
+
+  <div class="menu">Nasi Goreng - Rp15.000 <input type="number" min="0" value="0" data-nama="Nasi Goreng" data-harga="15000"></div>
+  <div class="menu">Ayam Geprek - Rp18.000 <input type="number" min="0" value="0" data-nama="Ayam Geprek" data-harga="18000"></div>
+  <div class="menu">Es Teh - Rp5.000 <input type="number" min="0" value="0" data-nama="Es Teh" data-harga="5000"></div>
+
+  <h2 id="total">Total: Rp0</h2>
+  <button onclick="pesan()">Pesan lewat WhatsApp</button>
+
+  <script>
+    const nomor = "6285933459482";
+    const input = document.querySelectorAll("input");
+
+    function hitung() {
+      let total = 0, daftar = "";
+      input.forEach(i => {
+        const jumlah = Number(i.value);
+        if (jumlah > 0) {
+          total += jumlah * Number(i.dataset.harga);
+          daftar += "- " + i.dataset.nama + " x" + jumlah + "\n";
+        }
+      });
+      document.getElementById("total").textContent = "Total: Rp" + total.toLocaleString("id-ID");
+      return { total, daftar };
+    }
+
+    function pesan() {
+      const { total, daftar } = hitung();
+      if (total === 0) return alert("Pilih menu dulu ya");
+      const teks = "Halo Rumah Makan Sitorus, saya mau pesan:\n" + daftar + "Total: Rp" + total.toLocaleString("id-ID");
+      window.open("https://wa.me/" + nomor + "?text=" + encodeURIComponent(teks));
+    }
+
+    input.forEach(i => i.addEventListener("input", hitung));
+  </script>
+</body>
+</html>
